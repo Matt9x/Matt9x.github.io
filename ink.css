@@ -1,0 +1,161 @@
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:IBM;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2)}
+@font-face{font-family:Brush;src:url(fonts/caveat-brush-latin-400-normal.woff2)}
+:root{--stock:#ffda22;--ink:#14120f;--red:#ff4829;--paper:#fff2cf;--pad:3.75vw;--bar:max(62px,9vh);--ease:cubic-bezier(.22,1,.3,1)}
+*{box-sizing:border-box}
+html{scrollbar-width:none;background:var(--stock);scroll-behavior:smooth}
+body{color:var(--ink);font:clamp(13px,1.04vw,22px)/1.2 IBM,monospace;margin:0}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;border:none;background:none;padding:0;touch-action:manipulation}
+button{font-weight:400}
+button:focus-visible,a:focus-visible{outline:3px dashed #a20e46;outline-offset:5px}
+::selection{color:var(--paper);background:var(--ink)}
+header,.home,nav,.github,.sound,.bars,.ticket,.belt,.belt button,.inner,.caption,.destinations,.destinations a,.foot{display:flex;align-items:center}
+header{height:var(--bar);margin:0 var(--pad);position:fixed;top:0;left:0;right:0;justify-content:space-between;z-index:8;pointer-events:none}
+header>*{pointer-events:auto}
+.home,.github,.sound{gap:.6em;min-height:44px;letter-spacing:-.03em}
+.home svg{width:3em;height:2.1em;fill:currentColor;transition:rotate .2s}
+.home:hover svg{rotate:-15deg}
+.edition{position:absolute;left:50%;transform:translateX(-50%);letter-spacing:.025em}
+.edition i{margin:0 .4em;font-style:normal}
+nav{gap:2.5em}
+.github svg,.destinations svg{width:1.15em;height:1.15em;transition:transform .3s var(--ease)}
+.github:hover svg,.destinations a:hover svg{transform:translate(3px,-3px)}
+.sound b{font-weight:400;margin-left:-.25em}
+.bars{gap:2px;height:21px}
+.bars i{width:3px;height:6px;background:currentColor;transform-origin:center}
+.bars i:nth-child(2){height:14px;animation-delay:-.2s!important}.bars i:nth-child(3){height:19px;animation-delay:-.13s!important}.bars i:nth-child(4){height:11px;animation-delay:-.4s!important}
+[aria-pressed=true] .bars i{animation:wave .45s infinite alternate ease-in-out}
+@keyframes wave{to{transform:scaleY(.26)}}
+.cover{height:100svh;min-height:480px;position:relative;isolation:isolate;overflow:hidden;background:var(--stock)}
+h1{position:absolute;inset:var(--bar) var(--pad) auto;height:46%;margin:0;z-index:0;line-height:1}
+h1 span{font:normal 100px/1 Anton,sans-serif;letter-spacing:-.009em;position:absolute;transform-origin:0 0;opacity:0;white-space:nowrap}
+h1.show span{opacity:1;animation:ink .64s var(--ease) both}
+@keyframes ink{0%{clip-path:inset(0 0 100%);text-shadow:-3px 0 var(--red)}35%{text-shadow:3px 0 var(--red)}to{clip-path:inset(0);text-shadow:0 0 transparent}}
+.action{position:absolute;left:55%;top:59%;width:min(48vw,70svh);aspect-ratio:1;z-index:2;translate:-50% -50%;transform:translate(var(--mx,0),var(--my,0));transition:transform .5s ease-out}
+.runner,.runner img,.sticker svg{width:100%;height:100%;display:block}
+.runner{animation:run 1s var(--ease) .1s both;outline-offset:0;rotate:-6deg;transition:rotate .4s var(--ease),scale .35s var(--ease)}
+.runner:hover{rotate:0deg;scale:1.03}
+.runner img{object-fit:contain;pointer-events:none;animation:step 3.2s ease-in-out infinite alternate}
+@keyframes run{0%{transform:translate(-130%,20%) rotate(-25deg) scale(.6);opacity:0}40%{opacity:1}75%{transform:translate(3%,-2%) rotate(7deg)}100%{transform:translate(0)}}
+@keyframes step{to{transform:translateY(-1.7%) rotate(-2deg)}}
+.spot{position:absolute;z-index:-1;left:20%;top:39%;width:69%;height:55%;background:radial-gradient(#342307aa 1.1px,transparent 1.35px) 0 0/5px 5px;mask-image:radial-gradient(ellipse at center,#000 5%,transparent 68%);transform:rotate(-12deg)}
+.signature{font:clamp(30px,3.2vw,76px)/1 Brush;rotate:8deg;position:absolute;right:6%;top:61%;animation:pop .5s .6s var(--ease) both;pointer-events:none}
+.signature svg{position:absolute;top:95%;width:82%;right:23%}
+.print{position:absolute;left:6%;top:68%;width:min(27vw,43svh);rotate:-7deg;z-index:3;animation:pop .55s var(--ease) .46s both}
+@keyframes pop{0%{scale:2;opacity:0}40%{scale:.93;opacity:1}to{scale:1}}
+.ticket{padding:5% 6% 4%;background:var(--paper);border:3px solid;box-shadow:.1em .11em var(--ink);justify-content:space-between;width:100%;line-height:1;font:400 min(4.4vw,7svh)/1 Anton;letter-spacing:-.03em;transition:transform .25s var(--ease),box-shadow .25s}
+.ticket:hover{transform:translateY(-6px) rotate(4deg);box-shadow:.04em .19em var(--ink)}
+.ticket:active{transform:translateY(4px);box-shadow:0 0}
+.ticket sup{font:400 .29em/1 IBM;display:inline-block;vertical-align:top;margin:.18em 0 0 .4em;letter-spacing:-.04em}
+.ticket svg{width:.86em;height:.89em}
+.sticker{position:absolute;left:5%;top:0%;translate:0 -90%;width:41%;rotate:-13deg;transition:rotate .45s var(--ease)}
+.sticker:hover{rotate:16deg}
+.burst{fill:var(--red);stroke:currentColor;stroke-width:2.4}
+.barcode{position:absolute;bottom:12%;right:var(--pad);font-size:.78em;letter-spacing:.16em;text-align:center}
+.barcode div{height:2em;margin-bottom:.27em;width:100%;background:repeating-linear-gradient(90deg,#14120f 0 2px,transparent 2px 4px,#14120f 4px 5px,transparent 5px 6px,#14120f 6px 10px,transparent 10px 11px,#14120f 11px 13px,transparent 13px 16px,#14120f 16px 17px,transparent 17px 19px)}
+.track{position:absolute;bottom:0;background:var(--ink);color:var(--paper);width:100%;height:clamp(46px,7.5svh,105px);z-index:4}
+.belt{height:100%;width:max-content;animation:roll 48s linear infinite}
+.belt:hover,.belt:focus-within{animation-play-state:paused}
+.belt button{font:400 clamp(21px,min(2.3vw,4svh),54px)/1 Anton;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;height:100%;padding:0 3.1vw;gap:.5em}
+.belt button:hover,.belt button:focus-visible{color:var(--stock)}
+.belt svg{width:1.7em;height:1.7em;color:var(--stock)}
+.belt button small{font:400 .4em/1 IBM;align-self:flex-start;margin-top:1em}
+@keyframes roll{to{transform:translateX(-33.333333%)}}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:15;mix-blend-mode:overlay;opacity:.17}
+.inkTip{display:none}
+@media(pointer:fine){
+.inkTip{position:fixed;z-index:16;left:0;top:0;display:block;pointer-events:none;background:var(--ink);color:var(--paper);text-transform:uppercase;font:400 13px IBM;letter-spacing:.025em;padding:7px 10px;opacity:0;transform:rotate(-6deg) scale(.75);transform-origin:left;transition:opacity 150ms,transform 150ms}
+.inkTip.active{opacity:1;transform:rotate(-4deg) scale(1)}
+}
+.archive{height:355svh;position:relative;background:var(--ground,#f7eccf);transition:background .5s}
+.spread{height:100svh;min-height:490px;position:sticky;top:0;overflow:hidden;padding:var(--bar) var(--pad) 0;display:flex;flex-direction:column}
+.inner{flex:1;min-height:0;border-top:2px solid;justify-content:space-between;padding:3vh 0}
+.list{width:50%;position:relative;z-index:2}
+.list button{display:flex;align-items:center;gap:1.5vw;width:100%;height:14vh;border-top:1px solid;text-align:left;position:relative;isolation:isolate;transition:padding .35s var(--ease)}
+.list button:last-child{border-bottom:1px solid}
+.list button:before{content:"";position:absolute;inset:1% -2%;background:var(--ink);z-index:-1;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.list button[aria-current]{color:var(--paper);padding-left:1vw}
+.list button[aria-current]:before{transform:scaleX(1) rotate(-1.7deg)}
+.list button span{font:400 min(7.5vw,10.9vh)/1 Anton;letter-spacing:-.02em;text-transform:uppercase;transition:transform .3s var(--ease)}
+.list button:hover span{transform:translateX(.5vw) skewX(-6deg)}
+.list button svg{width:1em;height:1em;margin-left:auto;margin-right:.6em}
+.list button[aria-current] svg{width:2.3em;height:2.3em;color:var(--stock);rotate:45deg}
+.list small{font-size:1em;align-self:flex-start;padding-top:1.8vh}
+.proof{width:45%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.artwork{flex:1;min-height:0;position:relative;width:100%;z-index:1;pointer-events:none}
+.artwork img{position:absolute;width:100%;height:105%;object-fit:contain;inset:0;animation:arrive .5s var(--ease) both}
+@keyframes arrive{0%{opacity:.1;transform:translate(var(--start,15%),-12%) rotate(20deg) scale(.4)}65%{transform:rotate(-6deg) scale(1.05)}to{transform:rotate(2deg)}}
+.slip{width:min(100%,560px);transform:rotate(var(--skew,3deg));border:2px solid var(--ink);background:var(--paper);padding:1.15em 1.5em 1.25em;box-shadow:.55em .6em;transition:transform .35s var(--ease)}
+.caption,.destinations{justify-content:space-between}
+.caption{font-size:.9em;border-bottom:1px dashed;padding-bottom:.7em}
+#summary{line-height:1.4;padding:.85em 0;text-wrap:pretty}
+.destinations a{gap:.4em;background:var(--ink);color:var(--paper);padding:.63em 1em}
+.destinations a:hover{background:var(--red);color:var(--ink)}
+.destinations a[hidden]{display:none}
+.foot{border-top:2px solid;height:9svh;min-height:48px;gap:2vw}
+.foot button{font:700 30px/1 Arial;width:44px;height:44px}
+.progress{width:20%;height:6px;background:#0002}
+.progress div{height:100%;background:var(--ink);transition:width .3s}
+.up{margin-left:auto;padding:.6em 0}
+@media(max-aspect-ratio:6/5){
+.action{width:min(64vw,66svh);top:58%;left:57%}
+h1{height:39%}
+.print{width:32vw;top:69%;left:4%}
+.ticket{font-size:5.2vw}
+.signature{font-size:3.6vw;top:51%;right:3%}
+.signature svg{right:8%;width:55%}
+.list button{height:11vh}
+.signature{top:53%}
+.print{left:3.5%;top:72%;width:29vw}
+.ticket{font-size:4.7vw}
+}
+@media(max-aspect-ratio:4/5),(max-width:680px) and (orientation:portrait){
+:root{--bar:68px;--pad:4.6vw}
+.edition,.snd{display:none}
+header{font-size:12px}
+nav{gap:1.6em}
+.home svg{width:2.8em}
+h1{height:28%}
+.action{top:49%;width:min(91vw,53svh);left:52%}
+.print{width:min(57vw,33svh);left:10%;top:78%}
+.ticket{font-size:min(9.2vw,5.4svh);border-width:2px}
+.sticker{width:43%;translate:-18% -94%}
+.signature{font-size:clamp(20px,5.8vw,35px);right:6%;top:73%;rotate:-6deg}
+.signature svg{width:46%;transform:scaleY(-1);right:20%;top:-91%}
+.barcode{bottom:12%;font-size:9px}
+.track{height:7svh}
+.belt button{padding:0 6vw}
+.belt svg{width:1.2em;height:1.2em}
+.spread{min-height:560px}
+.inner{padding:1.2svh 0 1.5svh;flex-direction:column;gap:1.2svh}
+.list{display:flex;flex-wrap:wrap;gap:.4em .5em;width:100%;justify-content:center}
+.list button{height:auto;width:auto;padding:.3em .5em;border:0;gap:.4em}
+.list button[aria-current]{padding-left:.5em}
+.list button:last-child{border-bottom:0}
+.list button:before{inset:0}
+.list button[aria-current]:before{transform:scaleX(1) rotate(-3deg)}
+.list button svg,.list button small{display:none}
+.list button span{font-size:min(6vw,3.6svh)}
+.proof{flex:1;min-height:0;width:100%}
+.artwork img{height:102%}
+.slip{width:95%;margin-bottom:1.5svh;transform:rotate(calc(var(--skew,3deg)*.5));font-size:clamp(12px,1.7svh,17px)}
+.foot{height:7svh}.progress{width:35%}
+}
+@media(max-height:570px) and (orientation:landscape){:root{--bar:44px}.cover,.spread{min-height:280px}.edition{display:none}.slip{font-size:11px;padding:.7em}header{font-size:11px}.track{height:39px}.signature{font-size:25px}.barcode{display:none}.foot{min-height:38px}}
+@media(max-height:390px) and (orientation:landscape){
+:root{--bar:39px}
+.spread{padding-top:var(--bar)}.slip{font-size:10px}.foot{min-height:34px}
+.list button{height:13vh}.inner{padding:2vh 0 3vh}
+.track{height:32px}.belt button{font-size:18px}
+.action{width:65svh;top:58%}
+.signature{font-size:4vw}
+}
+.artwork img:nth-child(2){animation-name:focus-in}
+.artwork img:nth-child(3){animation-name:recall}
+.artwork img:nth-child(4){animation-name:stamp-down}
+.artwork img:nth-child(5){animation-name:fix}
+@keyframes focus-in{from{scale:.5;opacity:0;filter:blur(18px)}60%{scale:1.1;filter:blur(1px)}to{scale:1}}
+@keyframes recall{from{translate:-28% 20%;opacity:0;rotate:-22deg}70%{translate:3% 0;rotate:8deg}to{translate:0 0}}
+@keyframes stamp-down{0%{translate:0 -30%;scale:1.45;opacity:0}45%{scale:1.03 .9;translate:0 4%}70%{scale:.97 1.03;translate:0 -4%}to{scale:1}}
+@keyframes fix{0%{translate:20% 2%;rotate:-15deg}40%{rotate:9deg}70%{rotate:-4deg}92%{rotate:2deg}to{rotate:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.action{transform:none}.track{overflow:auto}}
